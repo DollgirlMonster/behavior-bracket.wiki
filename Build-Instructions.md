@@ -1,0 +1,92 @@
+NOTICE: These instructions are still a WIP! Currently there is no program autostart or case/assembly info
+
+# You Will Need
+ - Raspberry Pi Zero W ($10)
+    - MicroSD Card
+ - BerryIMU v3 ($28)
+ - WaveShare UPS HAT (C) ($24)
+ - HiLetGo 3-01-0420-A (any cheap 433mHz transmitter should work) (~$5)
+ - E-Sky 998DR-1 
+    - These can be tricky to find; similar possibly compatible collars exist, but may operate on a different protocol or frequency. YMMV)
+    - DO NOT use the shock function of this device on the wearer's neck -- I recommend the thigh
+    - DO NOT lock this device to the wearer -- I haven't done enough testing yet to verify that the app won't crash in a weird and possibly dangerous way, so it's important to be able to remove the device quickly
+ - (Optional) MicroUSB to magnetic charging cable adapter (~$15/3 pack)
+ - (Optional) 3v Active Buzzer for audio feedback (>$1)
+
+## Note
+There's a lot of GPIO action going on in this build. I recommend using https://pinout.xyz to keep track of which GPIO pins correspond to which board pins and vice-versa
+
+# Prepare the Software
+ - Prepare the OS
+    - Install Raspbian Lite
+    - Use `raspi-config` to
+      - Set up Wi-Fi
+      - Enable I2C
+      - Turn on console autologin
+    - `sudo apt-get update & sudo apt-get upgrade`
+    - We need to edit boot/config.txt to change the pins the Pi uses for I2C, since we'll need GPIO 3 free for the power switch
+      - In your editor of choice, open /boot/config.txt as root (`sudo nano /boot/config.txt`) and add the following lines at the bottom of the document:
+      - `dtoverlay=i2c-gpio,bus=0,i2c_gpio_sda=0,i2c_gpio_scl=1` To enable I2C bus 0 on GPIO 0 and 1
+      - `dtoverlay=i2c-gpio,bus=1,i2c_gpio_sda=6,i2c_gpio_scl=5` To move I2C bus 1 from GPIO 2 and 3 to GPIO 6 and 5
+ - Install dependencies and required packages
+    - `sudo apt-get install python3-pip git i2c-tools pigpio`
+      - Enable pigpio daemon service using `sudo systemctl enable pigpiod`
+    - `pip3 install Flask flask-socketio pigpio smbus`
+ - Install Behavior Bracket software
+    - `git clone https://github.com/DollgirlMonster/behavior-bracket.git`
+ - Reboot `sudo reboot`
+
+# Prepare the Hardware
+ - Connect the buzzer
+   - Connect the negative end of the buzzer to board pin 39
+   - Connect the positive end of the buzzer to board pin 33 (GPIO 13)
+
+ - Connect the BerryIMU
+   - Connect 5v PWR to RasPi board pin 4
+   - Connect GROUND to the ground of your choice, I used RasPi board pin 30
+   - Connect 5v SDA to RasPi board pin 27 (GPIO 0)
+   - Connect 5v SCL to RasPi board pin 28 (GPIO 1)
+
+ - Connect the 433mHz transmitter
+   - Connect 5v PWR to RasPi board pin 2
+   - Connect GROUND to the ground of your choice, I used RasPi board pin 9
+   - Connect DATA to RasPi board pin 22 (GPIO 25)
+
+ - Hack the UPS to communicate on GPIO 5 and 6
+
+By default, the Waveshare UPS HAT communicates with the Raspberry Pi using I2C on GPIO 2 and 3. The Raspberry Pi has a built-in power switch function that lets us pull GPIO 3 low to wake the Pi from sleep, and shut it down while turned on. In order to take advantage of this feature, we need to reroute the signal from the Waveshare UPS HAT so that it doesn't interfere.
+   - Ensure the UPS is switched OFF and the battery is disconnected from the board
+   - Desolder ONLY the pogo pins that correspond to RasPi board pins 3 and 5 from the power supply
+   - Wire the pin that previously went to RasPi board pin 3 (I2C SDA) to board pin 31 (GPIO 6)
+   - Wire the pin that previously went to RasPi board pin 5 (I2C SCL) to board pin 29 (GPIO 5)
+
+# Test I2C connections
+ - To verify the connection to the BerryIMU, use `i2cdetect -y 0`
+    - The correct output looks like this:
+```
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- 1c -- -- --
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- 6a -- -- -- -- -- 
+70: -- -- -- -- -- -- -- 77 
+```
+
+ - To verify the connection to the Waveshare UPS HAT, use `i2cdetect -y 1`
+    - The correct output looks like this:
+```
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+40: -- -- -- 43 -- -- -- -- -- -- -- -- -- -- -- -- 
+50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- -- 
+```
+
+Start the Behavior Bracket server using `python3 behavior-bracket/smart-collar.py`
