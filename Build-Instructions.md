@@ -42,6 +42,7 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
    - Connect the positive end of the buzzer to board pin 33 (GPIO 13)
 
  - Connect the BerryIMU
+   - Carefully desolder and remove the two Qwiic Connect headers from the board
    - Connect 5v PWR to RasPi board pin 4
    - Connect GROUND to the ground of your choice, I used RasPi board pin 30
    - Connect 5v SDA to RasPi board pin 27 (GPIO 0)
