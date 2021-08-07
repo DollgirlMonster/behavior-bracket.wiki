@@ -1,1 +1,1 @@
-Welcome to the behavior-bracket wiki!
+[Build Instructions](https://github.com/DollgirlMonster/behavior-bracket/wiki/Build-Instructions)
