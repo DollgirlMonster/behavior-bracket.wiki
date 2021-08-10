@@ -91,3 +91,7 @@ By default, the Waveshare UPS HAT communicates with the Raspberry Pi using I2C o
 ```
 
 Start the Behavior Bracket server using `python3 behavior-bracket/smart-collar.py`
+
+# Pair Behavior Bracket with a shock unit
+ - Follow the instructions included with your shock unit to put it into pairing mode
+ - While the shock unit is in pairing mode, tap the Punish button on Behavior Bracket's remote to pair the devices
