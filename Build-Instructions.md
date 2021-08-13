@@ -6,6 +6,7 @@ NOTICE: These instructions are still a WIP! Currently there is no program autost
  - BerryIMU v3 ($28)
  - WaveShare UPS HAT (C) ($24)
  - HiLetGo 3-01-0420-A (any cheap 433mHz transmitter should work) (~$5)
+ - N/O reed switch (>$1)
  - E-Sky 998DR-1 
     - These can be tricky to find; similar possibly compatible collars exist, but may operate on a different protocol or frequency. YMMV)
     - DO NOT use the shock function of this device on the wearer's neck -- I recommend the thigh
@@ -53,6 +54,9 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
    - Connect GROUND to the ground of your choice, I used RasPi board pin 9
    - Connect DATA to RasPi board pin 22 (GPIO 25)
 
+ - Connect the reed switch
+   - Connect the reed switch to board pins 5 and 6 (GPIO 3 and ground)
+
  - Hack the UPS to communicate on GPIO 5 and 6
 
 By default, the Waveshare UPS HAT communicates with the Raspberry Pi using I2C on GPIO 2 and 3. The Raspberry Pi has a built-in power switch function that lets us pull GPIO 3 low to wake the Pi from sleep, and shut it down while turned on. In order to take advantage of this feature, we need to reroute the signal from the Waveshare UPS HAT so that it doesn't interfere.
@@ -90,8 +94,8 @@ By default, the Waveshare UPS HAT communicates with the Raspberry Pi using I2C o
 70: -- -- -- -- -- -- -- -- 
 ```
 
-Start the Behavior Bracket server using `python3 behavior-bracket/smart-collar.py`
+Start the Behavior Bracket server using `python3 behavior-bracket/smart-collar.py`. You can connect to the test server at `http://[BRACKET IP]:5000`, and view debug information for development and troubleshooting at `http://[BRACKET IP]:5000/debug`.
 
-# Pair Behavior Bracket with a shock unit
+# Pair Behavior Bracket with the E-Sky 998DR-1
  - Follow the instructions included with your shock unit to put it into pairing mode
  - While the shock unit is in pairing mode, tap the Punish button on Behavior Bracket's remote to pair the devices
