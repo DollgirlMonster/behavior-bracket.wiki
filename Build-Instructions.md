@@ -11,6 +11,7 @@ NOTICE: These instructions are still a WIP! Currently there is no program autost
     - These can be tricky to find; similar possibly compatible collars exist, but may operate on a different protocol or frequency. YMMV)
     - DO NOT use the shock function of this device on the wearer's neck -- I recommend the thigh
     - DO NOT lock this device to the wearer -- I haven't done enough testing yet to verify that the app won't crash in a weird and possibly dangerous way, so it's important to be able to remove the device quickly
+ - Plastic case N/O reed switch (~$5/5 pack)
  - (Optional) MicroUSB to magnetic charging cable adapter (~$15/3 pack)
  - (Optional) 3v Active Buzzer for audio feedback (>$1)
 
