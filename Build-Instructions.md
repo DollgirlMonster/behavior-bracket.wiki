@@ -6,12 +6,11 @@ NOTICE: These instructions are still a WIP! Currently there is no program autost
  - BerryIMU v3 ($28)
  - WaveShare UPS HAT (C) ($24)
  - HiLetGo 3-01-0420-A (any cheap 433mHz transmitter should work) (~$5)
- - N/O reed switch (>$1)
+ - Vibration sensor switch (>$1)
  - E-Sky 998DR-1 
     - These can be tricky to find; similar possibly compatible collars exist, but may operate on a different protocol or frequency. YMMV)
     - DO NOT use the shock function of this device on the wearer's neck -- I recommend the thigh
     - DO NOT lock this device to the wearer -- I haven't done enough testing yet to verify that the app won't crash in a weird and possibly dangerous way, so it's important to be able to remove the device quickly
- - Plastic case N/O reed switch (~$5/5 pack)
  - (Optional) MicroUSB to magnetic charging cable adapter (~$15/3 pack)
  - (Optional) 3v Active Buzzer for audio feedback (>$1)
 
@@ -55,8 +54,8 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
    - Connect GROUND to the ground of your choice, I used RasPi board pin 9
    - Connect DATA to RasPi board pin 22 (GPIO 25)
 
- - Connect the reed switch
-   - Connect the reed switch to board pins 5 and 6 (GPIO 3 and ground)
+ - Connect the vibration switch
+   - Connect the vibration switch to board pins 5 and 6 (GPIO 3 and ground)
 
  - Hack the UPS to communicate on GPIO 5 and 6
 
