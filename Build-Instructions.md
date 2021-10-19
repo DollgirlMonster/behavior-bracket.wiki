@@ -29,7 +29,6 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
     - We need to edit boot/config.txt to change the pins the Pi uses for I2C, since we'll need GPIO 3 free for the power switch
       - In your editor of choice, open /boot/config.txt as root (`sudo nano /boot/config.txt`) and add the following lines at the bottom of the document:
       - `dtoverlay=i2c-gpio,bus=0,i2c_gpio_sda=0,i2c_gpio_scl=1` To enable I2C bus 0 on GPIO 0 and 1
-      - `dtoverlay=i2c-gpio,bus=1,i2c_gpio_sda=6,i2c_gpio_scl=5` To move I2C bus 1 from GPIO 2 and 3 to GPIO 6 and 5
  - Install dependencies and required packages
     - `sudo apt-get install python3-pip git i2c-tools pigpio`
       - Enable pigpio daemon service using `sudo systemctl enable pigpiod`
