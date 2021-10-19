@@ -3,11 +3,12 @@ NOTICE: These instructions are still a WIP! Currently there is no program autost
 # You Will Need
  - Raspberry Pi Zero W ($10)
     - MicroSD Card
- - BerryIMU v3 ($28)
+ - [Adafruit 9DOF Absolute Orientation IMU Fusion Breakout BNO055](https://www.adafruit.com/product/2472#technical-details) ($34.95)
+ - [Adafruit I2S MEMS Microphone Breakout SPH0645LM4H](https://www.adafruit.com/product/3421) ($6.95)
  - WaveShare UPS HAT (C) ($24)
  - HiLetGo 3-01-0420-A (any cheap 433mHz transmitter should work) (~$5)
  - Vibration sensor switch (>$1)
- - E-Sky 998DR-1 
+ - E-Sky 998DR-1
     - These can be tricky to find; similar possibly compatible collars exist, but may operate on a different protocol or frequency. YMMV)
     - DO NOT use the shock function of this device on the wearer's neck -- I recommend the thigh
     - DO NOT lock this device to the wearer -- I haven't done enough testing yet to verify that the app won't crash in a weird and possibly dangerous way, so it's important to be able to remove the device quickly
@@ -42,12 +43,11 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
    - Connect the negative end of the buzzer to board pin 39
    - Connect the positive end of the buzzer to board pin 33 (GPIO 13)
 
- - Connect the BerryIMU
-   - Carefully desolder and remove the two Qwiic Connect headers from the board
-   - Connect 5v PWR to RasPi board pin 4
-   - Connect GROUND to the ground of your choice, I used RasPi board pin 30
-   - Connect 5v SDA to RasPi board pin 27 (GPIO 0)
-   - Connect 5v SCL to RasPi board pin 28 (GPIO 1)
+ - Connect the 9DOF IMU board
+   - TBD
+
+ - Connect the I2S Microphone board
+   - TBD
 
  - Connect the 433mHz transmitter
    - Connect 5v PWR to RasPi board pin 2
@@ -66,18 +66,18 @@ By default, the Waveshare UPS HAT communicates with the Raspberry Pi using I2C o
    - Wire the pin that previously went to RasPi board pin 5 (I2C SCL) to board pin 29 (GPIO 5)
 
 # Test I2C connections
- - To verify the connection to the BerryIMU, use `i2cdetect -y 0`
+ - To verify the connection to the Adafruit IMU, use `i2cdetect -y 0`
     - The correct output looks like this:
 ```
      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
 00:          -- -- -- -- -- -- -- -- -- -- -- -- -- 
-10: -- -- -- -- -- -- -- -- -- -- -- -- 1c -- -- --
-20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+20: -- -- -- -- -- -- -- -- 28 -- -- -- -- -- -- -- 
 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-60: -- -- -- -- -- -- -- -- -- -- 6a -- -- -- -- -- 
-70: -- -- -- -- -- -- -- 77 
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
+70: -- -- -- -- -- -- -- --  
 ```
 
  - To verify the connection to the Waveshare UPS HAT, use `i2cdetect -y 1`
