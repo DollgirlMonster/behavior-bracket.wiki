@@ -33,7 +33,10 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
  - Install dependencies and required packages
     - `sudo apt-get install python3-pip git i2c-tools pigpio`
       - Enable pigpio daemon service using `sudo systemctl enable pigpiod`
-    - `pip3 install Flask flask-socketio pigpio smbus`
+    - `pip3 install Flask flask-socketio pigpio smbus adafruit-python-shell adafruit-circuitpython-bno055`
+    - Install microphone driver
+      - `wget https://raw.githubusercontent.com/adafruit/Raspberry-Pi-Installer-Scripts/master/i2smic.py`
+      - `sudo python3 i2smic.py`
  - Install Behavior Bracket software
     - `git clone https://github.com/DollgirlMonster/behavior-bracket.git`
  - Reboot `sudo reboot`
