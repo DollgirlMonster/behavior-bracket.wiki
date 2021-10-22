@@ -7,13 +7,13 @@ NOTICE: These instructions are still a WIP! Currently there is no program autost
  - [Adafruit I2S MEMS Microphone Breakout SPH0645LM4H](https://www.adafruit.com/product/3421) ($6.95)
  - WaveShare UPS HAT (C) ($24)
  - HiLetGo 3-01-0420-A (any cheap 433mHz transmitter should work) (~$5)
- - Vibration sensor switch (>$1)
+ - Fast vibration sensor switch SW-18010P (>$1)
  - E-Sky 998DR-1
     - These can be tricky to find; similar possibly compatible collars exist, but may operate on a different protocol or frequency. YMMV)
     - DO NOT use the shock function of this device on the wearer's neck -- I recommend the thigh
     - DO NOT lock this device to the wearer -- I haven't done enough testing yet to verify that the app won't crash in a weird and possibly dangerous way, so it's important to be able to remove the device quickly
- - (Optional) MicroUSB to magnetic charging cable adapter (~$15/3 pack)
- - (Optional) 3v Active Buzzer for audio feedback (>$1)
+ - MicroUSB to magnetic charging cable adapter (~$15/3 pack)
+ - 3v Piezo Buzzer PS1240 ($1.50)
 
 ## Note
 There's a lot of GPIO action going on in this build. I recommend using https://pinout.xyz to keep track of which GPIO pins correspond to which board pins and vice-versa
@@ -42,13 +42,12 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
 
 # Prepare the Hardware
  - Connect the buzzer
-   - Connect the negative end of the buzzer to board pin 39
-   - Connect the positive end of the buzzer to board pin 33 (GPIO 13)
-
- - Connect the 9DOF IMU board
    - TBD
 
- - Connect the I2S Microphone board
+ - Connect the IMU board
+   - TBD
+
+ - Connect the Microphone board
    - TBD
 
  - Connect the 433mHz transmitter
