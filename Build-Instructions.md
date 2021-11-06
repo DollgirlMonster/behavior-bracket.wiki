@@ -37,7 +37,7 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
         - Tell hostapd where to find its config file by editing `sudo nano /etc/default/hostapd`
         - Find the line with `#DAEMON_CONF` and replace it with `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
         - Refresh and enable hostapd with `sudo systemctl unmask hostapd ; sudo systemctl enable hostapd`
-    - `pip3 install Flask flask-socketio pigpio smbus adafruit-python-shell adafruit-circuitpython-bno055`
+    - `pip3 install Flask flask-socketio pigpio smbus adafruit-python-shell adafruit-circuitpython-bno055 dbus-python`
     - Install microphone driver
       - `wget https://raw.githubusercontent.com/adafruit/Raspberry-Pi-Installer-Scripts/master/i2smic.py`
       - `sudo python3 i2smic.py`
