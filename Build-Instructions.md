@@ -29,15 +29,23 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
     - We need to edit boot/config.txt to change the pins the Pi uses for I2C, since we'll need GPIO 3 free for the power switch
       - In your editor of choice, open /boot/config.txt as root (`sudo nano /boot/config.txt`) and add the following lines at the bottom of the document:
       - `dtoverlay=i2c-gpio,bus=0,i2c_gpio_sda=0,i2c_gpio_scl=1` To enable I2C bus 0 on GPIO 0 and 1
- - Install dependencies and required packages
-    - `sudo apt-get install python3-pip git i2c-tools pigpio`
+ - Install and configure dependencies
+    - `sudo apt-get install python3-pip git i2c-tools pigpio dnsmasq hostapd`
       - Enable pigpio daemon service using `sudo systemctl enable pigpiod`
+      - Stop dnsmasq and hostapd using `sudo systemctl stop dnsmasq ; sudo systemctl stop hostapd`
+      - Set up hostapd
+        - Tell hostapd where to find its config file by editing `sudo nano /etc/default/hostapd`
+        - Find the line with `#DAEMON_CONF` and replace it with `DAEMON_CONF="/etc/hostapd/hostapd.conf"`
+        - Refresh and enable hostapd with `sudo systemctl unmask hostapd ; sudo systemctl enable hostapd`
     - `pip3 install Flask flask-socketio pigpio smbus adafruit-python-shell adafruit-circuitpython-bno055`
     - Install microphone driver
       - `wget https://raw.githubusercontent.com/adafruit/Raspberry-Pi-Installer-Scripts/master/i2smic.py`
       - `sudo python3 i2smic.py`
  - Install Behavior Bracket software
     - `git clone https://github.com/DollgirlMonster/behavior-bracket.git`
+ - Set up Wi-Fi config file permissions
+    - `sudo chmod -R o+rwx /etc/dnsmasq.conf`
+    - `sudo chmod -R o+rwx /etc/hostapd/hostapd.conf`
  - Reboot `sudo reboot`
 
 # Prepare the Hardware
