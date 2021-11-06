@@ -21,8 +21,8 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
 # Prepare the Software
  - Prepare the OS
     - Install Raspbian Lite
+      - Enable SSH `touch ssh` and set up headless Wi-Fi (`wpa_supplicant.conf`) from the boot partition
     - Use `raspi-config` to
-      - Set up Wi-Fi
       - Enable I2C
       - Turn on console autologin
     - `sudo apt-get update & sudo apt-get upgrade`
