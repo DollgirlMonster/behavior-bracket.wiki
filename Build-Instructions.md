@@ -25,12 +25,15 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
     - Use `raspi-config` to
       - Enable I2C
       - Turn on console autologin
-    - `sudo apt-get update & sudo apt-get upgrade`
     - We need to edit boot/config.txt to change the pins the Pi uses for I2C, since we'll need GPIO 3 free for the power switch
-      - In your editor of choice, open /boot/config.txt as root (`sudo nano /boot/config.txt`) and add the following lines at the bottom of the document:
+      - In your editor of choice, open /boot/config.txt as root (`sudo nano /boot/config.txt`) and add the following line at the bottom of the document:
       - `dtoverlay=i2c-gpio,bus=0,i2c_gpio_sda=0,i2c_gpio_scl=1` To enable I2C bus 0 on GPIO 0 and 1
+    - Set up Wi-Fi config file permissions
+      - `sudo chmod -R o+rwx /etc/dnsmasq.conf`
+      - `sudo chmod -R o+rwx /etc/hostapd/hostapd.conf`
  - Install and configure dependencies
-    - `sudo apt-get install python3-pip git i2c-tools pigpio dnsmasq hostapd`
+    - `sudo apt update ; sudo apt upgrade`
+    - `sudo apt install python3-pip git i2c-tools pigpio dnsmasq hostapd`
       - Enable pigpio daemon service using `sudo systemctl enable pigpiod`
       - Stop dnsmasq and hostapd using `sudo systemctl stop dnsmasq ; sudo systemctl stop hostapd`
       - Set up hostapd
@@ -41,11 +44,9 @@ There's a lot of GPIO action going on in this build. I recommend using https://p
     - Install microphone driver
       - `wget https://raw.githubusercontent.com/adafruit/Raspberry-Pi-Installer-Scripts/master/i2smic.py`
       - `sudo python3 i2smic.py`
+      - Choose 'yes' when asked if you want to auto-load the module at boot
  - Install Behavior Bracket software
     - `git clone https://github.com/DollgirlMonster/behavior-bracket.git`
- - Set up Wi-Fi config file permissions
-    - `sudo chmod -R o+rwx /etc/dnsmasq.conf`
-    - `sudo chmod -R o+rwx /etc/hostapd/hostapd.conf`
  - Reboot `sudo reboot`
 
 # Prepare the Hardware
